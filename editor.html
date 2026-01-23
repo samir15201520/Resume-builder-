@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Resume | Personalized Resume Builder</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles/layout.css">
+    <link rel="stylesheet" href="styles/classicTwo.css">
+<link rel="stylesheet" href="styles/template2.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+<body>
+
+<header class="topbar">
+    <div class="top-left">
+        <h1>My Resume</h1>
+    </div>
+
+    <div class="top-right">
+        <button class="back-btn" onclick="window.location.href='home.html'">
+            ← Back to Home
+        </button>
+    </div>
+</header>
+
+
+
+<div class="container fade-in">
+
+
+<section class="form-section">
+
+    <!-- STEP 1 -->
+    <div class="form-step active">
+        <h2>Personal Details</h2>
+        <input id="name" placeholder="Full Name">
+        <input id="role" placeholder="Job Title">
+        <input id="email" placeholder="Email">
+        <input id="phone" placeholder="Phone">
+        <input id="address" placeholder="Address">
+        <input id="website" placeholder="Website">
+
+        <button class="next-btn">Next</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div class="form-step">
+        <h2>Profile Summary</h2>
+        <textarea id="summary" rows="5" placeholder="Write your professional summary"></textarea>
+
+        <div class="nav-btns">
+            <button class="back-btn">Back</button>
+            <button class="next-btn">Next</button>
+        </div>
+    </div>
+
+    <!-- STEP 3 -->
+   <!-- STEP 3 : EDUCATION -->
+<div class="form-step">
+    <h2>Education</h2>
+
+    <div id="educationContainer">
+
+        <div class="education-item">
+            <input class="edu-degree" placeholder="Degree">
+            <input class="edu-college" placeholder="College / University">
+            <input class="edu-year" placeholder="Year">
+        </div>
+
+    </div>
+
+    <button type="button" class="add-btn" onclick="addEducation()">
+        + Add Education
+    </button>
+
+    <div class="nav-btns">
+        <button class="back-btn">Back</button>
+        <button class="next-btn">Next</button>
+    </div>
+</div>
+
+
+    <!-- STEP 4 -->
+    <div class="form-step">
+        <h2>Skills</h2>
+        <textarea id="skills" rows="4" placeholder="HTML, CSS, JavaScript"></textarea>
+
+        <div class="nav-btns">
+            <button class="back-btn">Back</button>
+            <button class="next-btn">Next</button>
+        </div>
+    </div>
+
+    <!-- STEP 5 -->
+    <div class="form-step">
+        <h2>Languages</h2>
+        <textarea id="languages" rows="3" placeholder="English, Hindi"></textarea>
+
+        <div class="nav-btns">
+            <button class="back-btn">Back</button>
+            <button class="next-btn">Next</button>
+        </div>
+    </div>
+
+<!-- STEP 6 : WORK EXPERIENCE -->
+<div class="form-step">
+    <h2>Work Experience</h2>
+
+    <div id="experienceContainer">
+        <div class="experience-item">
+            <input class="exp-company" placeholder="Company Name">
+            <input class="exp-duration" placeholder="Duration">
+            <textarea class="exp-details" placeholder="One point per line"></textarea>
+        </div>
+    </div>
+
+    <button type="button" class="add-btn" onclick="addExperience()">
+        + Add Experience
+    </button>
+<div id="template2ImageInput">
+    <label>Profile Photo</label>
+    <input type="file" id="profileImage" accept="image/*">
+</div>
+
+    <div class="nav-btns">
+        <button class="back-btn">Back</button>
+        
+        <button type="button" class="download-btn" onclick="finishResume()">Finish & Download</button>
+
+    </div>
+</div>
+
+
+</section>
+                        <!-- ................template_1.............. -->
+    <!-- RIGHT PREVIEW -->
+    <section class="preview-section slide-right">
+
+
+        <div class="resume classic-two" id="templateOne">
+
+           <div class="resume-header">
+    <h1 id="previewName">Your Name</h1>
+    <h2 id="previewRole">Job Title</h2>
+</div>
+
+
+
+            <div class="divider-horizontal"></div>
+
+            <div class="resume-body">
+
+                <!-- LEFT COLUMN -->
+                <div class="left-col">
+
+                    <section>
+                        <span class="section-label">CONTACT</span>
+                        
+                       <p>
+    <i class="fa-solid fa-location-dot"></i>
+    <span id="previewAddress"></span>
+</p>
+
+<p>
+    <i class="fa-solid fa-phone"></i>
+    <span id="previewPhone"></span>
+</p>
+
+<p>
+    <i class="fa-solid fa-envelope"></i>
+    <span id="previewEmail"></span>
+<p>
+    <i class="fa-solid fa-globe"></i>
+    <span id="previewWebsite"></span>
+</p>
+                    </section>
+
+                   <section>
+    <span class="section-label">EDUCATION</span>
+    <div id="previewEducation"></div>
+</section>
+
+
+                    <section>
+    <span class="section-label">SKILLS</span>
+    <span class="divider-star">✦</span>
+    <ul id="previewSkills"></ul>
+</section>
+
+
+                    <section>
+                        <span class="section-label">LANGUAGES</span>
+                        <ul id="previewLanguages"></ul>
+                    </section>
+
+                </div>
+
+                <!-- RIGHT COLUMN -->
+                <div class="right-col">
+<section>
+    <span class="section-label">SUMMARY</span>
+    <span class="divider-star">✦</span>
+    <p id="previewSummary"></p>
+</section>
+
+
+                 <section>
+    <span class="section-label">WORK EXPERIENCE</span>
+    <div id="previewExperience"></div>
+</section>
+
+
+                </div>
+            </div>
+        </div>
+
+<!-- ================= TEMPLATE 2 ================= -->
+<div class="resume template-two" id="templateTwo" style="display:none;">
+
+    <!-- LEFT SIDEBAR -->
+    <!-- LEFT SIDEBAR -->
+<div class="sidebar">
+
+    <!-- PROFILE PHOTO -->
+    <div class="profile-photo"></div>
+
+    <!-- ABOUT ME -->
+    <section class="sidebar-section">
+        <h4>ABOUT ME</h4>
+        <p id="previewSummary"></p>
+    </section>
+
+</div>
+
+
+    <!-- RIGHT MAIN CONTENT -->
+    <div class="main">
+<h1 id="previewName"></h1>
+<h2 id="previewRole"></h2>
+
+        <!-- HEADER -->
+       <div class="contact-info">
+
+    <p>
+        <i class="fa-solid fa-location-dot"></i>
+        <span id="previewAddress"></span>
+    </p>
+
+    <p>
+        <i class="fa-solid fa-phone"></i>
+        <span id="previewPhone"></span>
+    </p>
+
+    <p>
+        <i class="fa-solid fa-envelope"></i>
+        <span id="previewEmail"></span>
+    </p>
+
+</div>
+
+        <!-- WORK EXPERIENCE -->
+        <section class="main-section">
+            <h3>WORK EXPERIENCE</h3>
+
+            <div id="previewExperience">
+                <!-- experience items will appear here -->
+            </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section class="main-section">
+            <h3>EDUCATION</h3>
+
+            <div id="previewEducation">
+                <!-- education items will appear here -->
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section class="main-section">
+    <h3>SKILLS</h3>
+    <ul id="previewSkills" class="bullet-list"></ul>
+</section>
+
+        <!-- LANGUAGES -->
+       <section class="main-section">
+    <h3>LANGUAGES</h3>
+    <ul id="previewLanguages" class="bullet-list"></ul>
+</section>
+
+    </div>
+
+</div>
+    </section>
+</div>
+
+
+<script src="scripts/livePreview.js"></script>
+<script src="scripts/exportPdf.js"></script>
+<script src="scripts/stepForm.js"></script>
+<script>
+const selected = localStorage.getItem("selectedTemplate");
+if (selected) {
+    document.getElementById("resumePreview").className =
+        "resume " + selected;
+}
+</script>
+
+<script>
+    const selectedTemplate = localStorage.getItem("selectedTemplate");
+    const resume = document.getElementById("resumePreview");
+
+    if (selectedTemplate) {
+        resume.className = "resume " + selectedTemplate;
+    }
+</script>
+<script>
+const template = localStorage.getItem("selectedTemplate");
+if (template) {
+    loadTemplate(template);
+}
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const selectedTemplate = localStorage.getItem("selectedTemplate");
+    const templateOne = document.getElementById("templateOne");
+    const templateTwo = document.getElementById("templateTwo");
+const imageInputBox = document.getElementById("template2ImageInput");
+
+if (selectedTemplate === "template2") {
+    if (imageInputBox) imageInputBox.style.display = "block";
+} else {
+    if (imageInputBox) imageInputBox.style.display = "none";
+}
+
+    if (selectedTemplate === "template2") {
+        templateOne.style.display = "none";
+        templateTwo.style.display = "grid";
+    } else {
+        templateOne.style.display = "block";
+        templateTwo.style.display = "none";
+    }
+
+});
+</script>
+
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const userId = localStorage.getItem("userId");
+
+  // ✅ SAFETY CHECK
+  if (!userId) {
+    console.log("Not logged in, auto-load skipped");
+    return;
+  }
+
+  fetch(`http://localhost:5000/api/resume/load/${userId}`)
+    .then(res => res.json())
+    .then(data => {
+      console.log("Auto-loaded resume:", data);
+
+      if (!data || Object.keys(data).length === 0) return;
+
+      // 🔽 FILL FORM (CHANGE IDs IF NEEDED)
+      document.getElementById("name").value = data.name || "";
+      document.getElementById("email").value = data.email || "";
+
+      if (data.skills) {
+        skillsArray = data.skills;
+        renderSkills();
+      }
+
+      if (data.education) {
+        educationArray = data.education;
+        renderEducation();
+      }
+
+      updatePreview();
+    })
+    .catch(err => console.error("Load error", err));
+});
+</script>
+
+</body>
+</html>

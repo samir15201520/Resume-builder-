@@ -1,0 +1,333 @@
+/* ========== GLOBAL RESET ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    background: #f4f6f8;
+    color: #111;
+}
+
+/* ========== TOP BAR ========== */
+.topbar {
+    height: 60px;
+    padding: 0 24px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ddd;
+}
+
+.topbar button {
+    margin-left: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+/* ========== MAIN LAYOUT ========== */
+.container {
+    display: flex;
+    height: calc(100vh - 60px);
+}
+
+/* ========== FORM PANEL ========== */
+.form-section {
+    width: 38%;
+    padding: 24px;
+    background: #ffffff;
+    overflow-y: auto;
+    border-right: 1px solid #ddd;
+}
+
+.form-section h2 {
+    font-size: 15px;
+    margin: 18px 0 8px;
+}
+
+/* ===== FORM PANEL INPUT DESIGN ===== */
+.form-section input,
+.form-section textarea {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #f9fafb;
+    transition: all 0.2s ease;
+}
+
+/* Textarea specific */
+.form-section textarea {
+    resize: vertical;
+    min-height: 90px;
+    line-height: 1.5;
+}
+
+/* Focus effect */
+.form-section input:focus,
+.form-section textarea:focus {
+    outline: none;
+    border-color: #6366f1;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(99,102,241,0.15);
+}
+
+/* Section headings in form */
+.form-section h2 {
+    font-size: 15px;
+    margin: 20px 0 8px;
+    color: #1f2937;
+}
+.form-section h2::after {
+    content: "";
+    display: block;
+    width: 30px;
+    height: 3px;
+    background: #6366f1;
+    margin-top: 4px;
+    border-radius: 3px;
+}
+
+
+
+/* ========== PREVIEW PANEL ========== */
+.preview-section {
+    width: 62%;
+    padding: 30px;
+    overflow-y: auto;
+    background: #f8fafc;
+}
+
+/* ========== BUTTON ========== */
+.download-btn {
+    margin-top: 15px;
+    padding: 12px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    cursor: pointer;
+}
+@media print {
+    body {
+        background: white;
+    }
+
+    .topbar,
+    .form-section {
+        display: none;
+    }
+.top-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.back-btn {
+    text-decoration: none;
+    font-size: 14px;
+    padding: 6px 12px;
+    background: #e5e7eb;
+    color: #111;
+    border-radius: 4px;
+}
+
+.back-btn:hover {
+    background: #d1d5db;
+}
+
+.top-right button {
+    margin-left: 8px;
+}
+
+    .preview-section {
+        width: 100%;
+        padding: 0;
+        background: white;
+    }
+
+    .resume {
+        box-shadow: none;
+    }
+}
+.topbar {
+    height: 60px;
+    padding: 0 24px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #ddd;
+}
+
+.back-btn {
+    padding: 8px 16px;
+    font-size: 14px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: #ffffff;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.back-btn:hover {
+    opacity: 0.9;
+}
+
+.top-right button {
+    padding: 7px 14px;
+    font-size: 14px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #ffffff;
+    cursor: pointer;
+}
+.top-left h1 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #111;
+}
+/* ===== ANIMATION UTILITIES ===== */
+.fade-in {
+    animation: fadeIn 0.8s ease forwards;
+}
+
+.slide-up {
+    animation: slideUp 0.8s ease forwards;
+}
+
+.slide-right {
+    animation: slideRight 0.8s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+/* SIMPLE PAGE ANIMATIONS */
+.fade-in {
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+.slide-right {
+    animation: slideRight 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+/* ===== STEP FORM ===== */
+.form-step {
+    display: none;
+}
+
+.form-step.active {
+    display: block;
+}
+
+.nav-btns {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+.next-btn,
+.nav-btns button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #4f46e5;
+    color: white;
+    cursor: pointer;
+}
+
+.nav-btns button:first-child {
+    background: #6b7280;
+}
+.divider-star {
+    display: none;
+}
+.add-btn {
+    margin: 10px 0;
+    padding: 8px 14px;
+    background: #e0e7ff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+/* ===============================
+   PRINT SETTINGS (PDF EXPORT)
+   =============================== */
+@media print {
+
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .topbar,
+    .form-section,
+    .back-btn,
+    button {
+        display: none !important;
+    }
+
+    .preview-section {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+}
+@media print {
+    body {
+        font-family: 'Inter', Arial, sans-serif;
+        font-weight: 400;
+    }
+}
+

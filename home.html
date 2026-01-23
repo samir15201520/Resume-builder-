@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Resume | Personalized Resume Builder</title>
+    <link rel="stylesheet" href="styles/home.css">
+</head>
+<body class="page-enter">
+
+
+
+<div id="authBox">
+  <button id="loginBtn" onclick="goLogin()">Login</button>
+  <button id="logoutBtn" onclick="logout()">Logout</button>
+</div>
+<!-- HERO SECTION -->
+<section class="hero fade-in">
+    <div class="hero-left">
+        <h1>Build Your Resume<br><span>Smart & Fast</span></h1>
+        <p>
+            Personalized Resume Builder helps you create professional,
+            job-ready resumes with live preview and modern templates.
+        </p>
+
+        <div class="hero-buttons pop">
+    <a href="templates.html" class="btn primary">Create Resume</a>
+</div>
+
+    </div>
+
+    <div class="hero-right">
+        <img src="resources/images/hero-resume.jpeg" alt="Resume Preview">
+    </div>
+</section>
+<!-- ABOUT SECTION -->
+<section class="about">
+    <h2>About Our Website</h2>
+    <p>
+        Personalized Resume Builder is a web-based application that helps users create
+        clean, professional, single-page resumes easily. The platform provides live preview,
+        multiple templates, and PDF download functionality.
+    </p>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features">
+    <h2>Why Choose My Resume?</h2>
+
+    <div class="feature-grid">
+        <div class="feature-card blue">
+            <h3>⚡ Live Preview</h3>
+            <p>See resume updates instantly while typing.</p>
+        </div>
+
+        <div class="feature-card green">
+            <h3>🎨 Multiple Templates</h3>
+            <p>Choose from professionally designed layouts.</p>
+        </div>
+
+        <div class="feature-card purple">
+            <h3>🌗 Light & Dark Mode</h3>
+            <p>Switch themes for better viewing comfort.</p>
+        </div>
+
+        <div class="feature-card orange">
+            <h3>📄 PDF Download</h3>
+            <p>Export your resume in one click.</p>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- REVIEWS SECTION -->
+<section class="reviews">
+    <h2>What Users Say</h2>
+
+    <div class="review-grid">
+        <div class="review-card">
+            <div class="avatar">S</div>
+            <p>
+                “This resume builder helped me create a professional
+                resume within minutes.”
+            </p>
+            <h4>Student User</h4>
+        </div>
+
+        <div class="review-card">
+            <div class="avatar">A</div>
+            <p>
+                “Simple UI, beautiful templates and very easy to use.”
+            </p>
+            <h4>Fresh Graduate</h4>
+        </div>
+
+        <div class="review-card">
+            <div class="avatar">R</div>
+            <p>
+                “The live preview feature is extremely useful.”
+            </p>
+            <h4>Job Seeker</h4>
+        </div>
+    </div>
+</section>
+<!-- FOOTER -->
+<footer class="footer">
+    <p>© 2026 Personalized Resume Builder | My Resume</p>
+</footer>
+<script>
+  function goLogin() {
+    window.location.href = "login.html";
+  }
+</script>
+
+<script>
+  const userId = localStorage.getItem("userId");
+  const userName = localStorage.getItem("userName");
+
+  console.log("Logged in user:", userName);
+</script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const userId = localStorage.getItem("userId");
+
+    const loginBtn = document.getElementById("loginBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    if (userId) {
+      loginBtn.style.display = "none";
+      logoutBtn.style.display = "inline-block";
+    } else {
+      loginBtn.style.display = "inline-block";
+      logoutBtn.style.display = "none";
+    }
+  });
+
+  function goLogin() {
+    window.location.href = "login.html";
+  }
+
+  function logout() {
+    localStorage.clear();
+    window.location.reload();
+  }
+</script>
+</body>
+</html>

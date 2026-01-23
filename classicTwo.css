@@ -1,0 +1,162 @@
+.resume.classic-two {
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 400;
+}
+.resume.classic-two p,
+.resume.classic-two li,
+.resume.classic-two span {
+    font-weight: 400;
+}
+
+.resume.classic-two h1 {
+    font-weight: 600;
+}
+
+.resume.classic-two h2 {
+    font-weight: 500;
+}
+.resume.classic-two {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== RESUME WRAPPER ===== */
+.resume.classic-two {
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    max-width: 850px;
+    margin: auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    border-radius: 8px;
+    overflow: hidden;
+    
+}
+.resume.classic-two {
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    color: #111827; /* FORCE DARK TEXT */
+}
+
+/* Ensure all text is visible */
+.resume.classic-two p,
+.resume.classic-two li,
+.resume.classic-two span,
+.resume.classic-two h1,
+.resume.classic-two h2,
+.resume.classic-two h3,
+.resume.classic-two h4 {
+    color: #111827;
+}
+
+/* ===== HEADER ===== */
+/* ===== HEADER (ALIGNED WITH BODY) ===== */
+.resume.classic-two .resume-header {
+    background: #eef2ff;
+    padding: 28px 30px;
+    margin: 0;                 /* REMOVE FLOATING EFFECT */
+    text-align: center;
+    border-bottom: 1px solid #e0e7ff;
+}
+
+
+.resume.classic-two .resume-header h1 {
+    font-size: 34px;
+    letter-spacing: 3px;
+}
+
+.resume.classic-two .resume-header h2 {
+    font-size: 13px;
+    margin-top: 6px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+
+/* ===== HEADER BACKGROUND STRIP ===== */
+.resume.classic-two .resume-header {
+    background: #eef2ff;      /* light lavender / blue */
+    padding: 25px 20px;
+    margin: 20px 25px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* Divider removed because header already separated */
+
+/* ===== BODY ===== */
+.resume-body {
+    display: grid;
+    grid-template-columns: 34% 66%;
+}
+
+/* ===== LEFT COLUMN ===== */
+.left-col {
+    padding: 30px 25px;
+    background: #f1f5f9;
+    border-right: 1px solid #e5e7eb;
+}
+
+/* ===== RIGHT COLUMN ===== */
+.right-col {
+    padding: 30px 35px;
+    background: #ffffff;
+}
+
+/* ===== SECTIONS ===== */
+section {
+    margin-bottom: 28px;
+}
+
+.section-label {
+    display: inline-block;
+    background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+    color: #3730a3;
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+section p,
+section li {
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 6px;
+    color: #374151;
+}
+
+ul {
+    padding-left: 18px;
+}
+
+/* ===== EXPERIENCE ===== */
+.experience h4 {
+    font-size: 14px;
+    margin-bottom: 4px;
+    color: #111827;
+}
+
+.experience span {
+    font-size: 12px;
+    color: #6b7280;
+    display: block;
+    margin-bottom: 8px;
+}
+/* HIDE PROFILE IMAGE FOR TEMPLATE 1 */
+#templateOne .profile-photo,
+#templateOne img {
+    display: none !important;
+}
+/* CONTACT ICONS – TEMPLATE 1 */
+#templateOne p{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+}
+
+#templateOne i{
+    font-size: 12px;
+    color: #555;
+    min-width: 14px;
+}

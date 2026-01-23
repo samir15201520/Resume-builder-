@@ -1,0 +1,244 @@
+/* ===== TEMPLATE CONTAINER ===== */
+.template-container {
+    display: grid;
+    grid-template-columns: repeat(2, 280px);
+    gap: 30px;
+    padding: 40px;
+    justify-content: start;
+    max-width: 700px;
+    margin-left: 40px;
+    overflow: visible;
+}
+
+/* ===== TEMPLATE CARD ===== */
+.template-card {
+    position: relative;
+    width: 280px;
+    height: 420px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* LIFT ONLY (NO SCALE) */
+.template-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* ===== CARD CONTENT ===== */
+.card-content {
+    height: 100%;
+    text-align: center;
+}
+
+/* PREVIEW IMAGE (NO SCALE → NO BLUR) */
+.card-content img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    background: #f8fafc;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+
+    /* BLUR FIX */
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+/* TITLE */
+.template-card h3 {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ===== HOVER PREVIEW OVERLAY (CLEAN) ===== */
+.card-preview {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.96);
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    transform: scale(0.92);
+    transition:
+        opacity 0.3s ease,
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+    pointer-events: none;
+}
+
+/* SHOW PREVIEW */
+.template-card:hover .card-preview {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* PREVIEW IMAGE */
+.card-preview img {
+    width: 100%;
+    height: auto;
+
+    /* IMPORTANT: NO EXTRA SCALE */
+    transform: translateZ(0);
+}
+
+/* ===== REMOVE ALL BLUR & IMAGE SCALE ===== */
+/* (INTENTIONALLY EMPTY – BLUR REMOVED) */
+/* ===== TEMPLATE CONTAINER ===== */
+.template-container {
+    display: grid;
+    grid-template-columns: repeat(2, 280px);
+    gap: 30px;
+    padding: 40px;
+    justify-content: start;
+    max-width: 700px;
+    margin-left: 40px;
+    overflow: visible;
+}
+
+/* ===== TEMPLATE CARD ===== */
+.template-card {
+    position: relative;
+    width: 280px;
+    height: 420px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* LIFT ONLY (NO SCALE) */
+.template-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* ===== CARD CONTENT ===== */
+.card-content {
+    height: 100%;
+    text-align: center;
+}
+
+/* PREVIEW IMAGE (NO SCALE → NO BLUR) */
+.card-content img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    background: #f8fafc;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+
+    /* BLUR FIX */
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+/* TITLE */
+.template-card h3 {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ===== HOVER PREVIEW OVERLAY (CLEAN) ===== */
+/* ===== TEMPLATE CONTAINER ===== */
+.template-container {
+    display: grid;
+    grid-template-columns: repeat(2, 280px);
+    gap: 30px;
+    padding: 40px;
+    justify-content: start;
+    max-width: 700px;
+    margin-left: 40px;
+    overflow: visible;
+}
+
+/* ===== TEMPLATE CARD ===== */
+.template-card {
+    position: relative;
+    width: 280px;
+    height: 420px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 14px;
+    cursor: pointer;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+/* LIFT ONLY (NO SCALE) */
+.template-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* ===== CARD CONTENT ===== */
+.card-content {
+    height: 100%;
+    text-align: center;
+}
+
+/* PREVIEW IMAGE (NO SCALE → NO BLUR) */
+.card-content img {
+    width: 100%;
+    height: 280px;
+    object-fit: contain;
+    background: #f8fafc;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+
+    /* BLUR FIX */
+    backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+/* TITLE */
+.template-card h3 {
+    margin-top: 8px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+/* ===== HOVER PREVIEW OVERLAY (CLEAN) ===== */
+.card-preview {
+    position: absolute;
+    inset: 0;
+    background: rgba(255,255,255,0.96);
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0;
+    transform: scale(0.92);
+    transition:
+        opacity 0.3s ease,
+        transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+
+    pointer-events: none;
+}
+

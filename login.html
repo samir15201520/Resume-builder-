@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login | Resume Builder</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      background: white;
+      width: 360px;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border-radius: 30px;
+      border: none;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+#error, #msg {
+  font-size: 14px;
+  margin-top: 12px;
+  text-align: center;
+}
+#msg {
+  font-size: 14px;
+  margin-top: 12px;
+  text-align: center;
+}
+
+    .switch {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+      color: #555;
+      cursor: pointer;
+    }
+
+    .error {
+      color: red;
+      text-align: center;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <!-- LOGIN FORM -->
+  <div id="loginBox">
+    <h2>Login</h2>
+
+    <input type="email" id="loginEmail" placeholder="Email">
+    <input type="password" id="loginPassword" placeholder="Password">
+
+    <button onclick="login()">Login</button>
+
+    <div class="switch" onclick="showSignup()">
+      Create new account
+    </div>
+  </div>
+
+  <!-- SIGNUP FORM -->
+  <div id="signupBox" style="display:none;">
+    <h2>Create Account</h2>
+
+    <input type="text" id="signupName" placeholder="Full Name">
+    <input type="email" id="signupEmail" placeholder="Email">
+    <input type="password" id="signupPassword" placeholder="Password">
+
+    <button onclick="signup()">Sign Up</button>
+
+    <div class="switch" onclick="showLogin()">
+      Already have an account? Login
+    </div>
+  </div>
+
+  <div id="msg" class="error"></div>
+
+</div>
+
+<script>
+  function showSignup() {
+    document.getElementById("loginBox").style.display = "none";
+    document.getElementById("signupBox").style.display = "block";
+    document.getElementById("msg").innerText = "";
+  }
+
+  function showLogin() {
+    document.getElementById("signupBox").style.display = "none";
+    document.getElementById("loginBox").style.display = "block";
+    document.getElementById("msg").innerText = "";
+  }
+
+ 
+function login() {
+  const email = document.getElementById("loginEmail").value;
+  const password = document.getElementById("loginPassword").value;
+  const msg = document.getElementById("msg");
+
+  msg.style.color = "red";
+  msg.innerText = "";
+
+  fetch("http://localhost:5000/api/auth/login", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email, password })
+  })
+  .then(async res => {
+    const data = await res.json();
+
+    if (!res.ok) {
+      msg.innerText = data.message;
+      return;
+    }
+
+    // ✅ SUCCESS MESSAGE (NO ALERT)
+    msg.style.color = "green";
+    msg.innerText = "Login successful. Redirecting...";
+
+    localStorage.setItem("userId", data.userId);
+    localStorage.setItem("userName", data.name);
+
+    // smooth redirect after 1.2 sec
+    setTimeout(() => {
+      window.location.href = "home.html";
+    }, 1200);
+  })
+  .catch(() => {
+    msg.style.color = "red";
+    msg.innerText = "Unable to connect to server.";
+  });
+}
+
+
+function signup() {
+  const name = document.getElementById("signupName").value;
+  const email = document.getElementById("signupEmail").value;
+  const password = document.getElementById("signupPassword").value;
+  const msg = document.getElementById("msg");
+
+  msg.style.color = "red";
+  msg.innerText = "";
+
+  fetch("http://localhost:5000/api/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, password })
+  })
+  .then(async res => {
+    const data = await res.json();
+
+    if (!res.ok) {
+      msg.innerText = data.message;
+      return;
+    }
+
+    // ✅ SUCCESS MESSAGE (NO ALERT)
+    msg.style.color = "green";
+    msg.innerText = "Account created successfully. Redirecting to login...";
+
+    // switch to login after delay
+    setTimeout(() => {
+      showLogin();
+      msg.innerText = "";
+    }, 1200);
+  })
+  .catch(() => {
+    msg.style.color = "red";
+    msg.innerText = "Unable to connect to server.";
+  });
+}
+</script>
+
+</body>
+</html>
